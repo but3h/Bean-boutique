@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription | Bean Boutique</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- navigation -->
+    <nav class="navbar navbar-expand-md navbar-dark bb-navbar sticky-top">
+        <div class="container-fluid px-3 px-md-4">
+            <a class="navbar-brand" href="index.html">Bean Boutique</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#navbarTopDrawer" aria-controls="navbarTopDrawer"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-top text-bg-dark" tabindex="-1" id="navbarTopDrawer"
+                aria-labelledby="navbarTopDrawerLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="navbarTopDrawerLabel">Bean Boutique</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body align-items-md-center">
+                    <ul class="navbar-nav ms-md-auto mb-2 mb-md-0 me-md-3">
+                        <li class="nav-item"><a class="nav-link" href="index.html" data-nav-key="home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="coffee.html" data-nav-key="coffee">Coffee</a></li>
+                        <li class="nav-item"><a class="nav-link" href="equipments.html" data-nav-key="equipments">Equipments</a></li>
+                        <li class="nav-item"><a class="nav-link" href="events.html" data-nav-key="events">Events</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="subscription.html" data-nav-key="subscription">Subscription</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-3">
+                        <a class="bb-cart-link" href="cart.html" aria-label="Shopping Cart">
+                            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+                            </svg>
+                            <span class="badge rounded-pill bb-cart-badge js-cart-count">0</span>
+                        </a>
+                        <select id="languageSelect" class="form-select form-select-sm bb-lang-select" aria-label="Language">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- main content -->
+    <main>
+        <section class="bb-page-banner py-5">
+            <div class="container">
+                <h1 class="h2 mb-2">Coffee Subscription</h1>
+                <p class="text-muted mb-0">Freshly roasted coffee delivered to your door every month. Free shipping included.</p>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <!-- 3 plans -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm text-center">
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title">Starter Plan</h5>
+                            <p class="h3 fw-bold my-3">25,000 MMK<small class="fs-6 fw-normal text-muted">/mo</small></p>
+                            <ul class="list-unstyled small text-muted mb-4 flex-grow-1">
+                                <li class="mb-2">1 Bag of Coffee / Month</li>
+                                <li class="mb-2">Whole Bean or Ground</li>
+                                <li>Free Shipping</li>
+                            </ul>
+                            <button class="btn btn-outline-dark" onclick="addToCart('Starter Plan (Monthly)', 25000, 'images/coffee1.jpg')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-dark text-center">
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title">Regular Plan</h5>
+                            <p class="h3 fw-bold my-3">45,000 MMK<small class="fs-6 fw-normal text-muted">/mo</small></p>
+                            <ul class="list-unstyled small text-muted mb-4 flex-grow-1">
+                                <li class="mb-2">2 Bags of Coffee / Month</li>
+                                <li class="mb-2">Whole Bean or Ground</li>
+                                <li>Free Shipping</li>
+                            </ul>
+                            <button class="btn bb-btn-navy" onclick="addToCart('Regular Plan (Monthly)', 45000, 'images/coffee2.jpg')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm text-center">
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title">Family Plan</h5>
+                            <p class="h3 fw-bold my-3">85,000 MMK<small class="fs-6 fw-normal text-muted">/mo</small></p>
+                            <ul class="list-unstyled small text-muted mb-4 flex-grow-1">
+                                <li class="mb-2">4 Bags of Coffee / Month</li>
+                                <li class="mb-2">Whole Bean or Ground</li>
+                                <li>Free Shipping</li>
+                            </ul>
+                            <button class="btn btn-outline-dark" onclick="addToCart('Family Plan (Monthly)', 85000, 'images/coffee3.jpg')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- simple custom subscription form -->
+            <div class="card shadow-sm mx-auto" style="max-width: 680px;">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Customize Your Plan</h2>
+                    <form id="subscriptionForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="subPlan" class="form-label small fw-semibold">Plan</label>
+                                <select id="subPlan" class="form-select">
+                                    <option value="Starter Plan (25,000 MMK/mo)">Starter Plan (25,000 MMK/mo)</option>
+                                    <option value="Regular Plan (45,000 MMK/mo)" selected>Regular Plan (45,000 MMK/mo)</option>
+                                    <option value="Family Plan (85,000 MMK/mo)">Family Plan (85,000 MMK/mo)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="subGrind" class="form-label small fw-semibold">Grind Type</label>
+                                <select id="subGrind" class="form-select">
+                                    <option value="Whole Bean">Whole Bean</option>
+                                    <option value="Pour Over">Pour Over</option>
+                                    <option value="Espresso">Espresso</option>
+                                    <option value="French Press">French Press</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="subEmail" class="form-label small fw-semibold">Email Address</label>
+                                <input type="email" id="subEmail" class="form-control" placeholder="you@example.com" required>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn bb-btn-navy w-100">Start Subscription</button>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="subMsg" class="d-none"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="bb-footer py-4 mt-auto">
+        <div class="container-fluid px-3 px-md-4 d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3 small">
+            <span class="bb-footer-copy text-center">&copy; 2026 Bean Boutique. All rights reserved.</span>
+            <div class="bb-footer-links d-flex flex-wrap justify-content-center gap-3">
+                <a href="index.html">Home</a>
+                <a href="coffee.html">Coffee</a>
+                <a href="equipments.html">Equipments</a>
+                <a href="events.html">Events</a>
+                <a href="cart.html">Cart</a>
+            </div>
+            <div class="bb-footer-social d-flex align-items-center gap-2">
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="bb-social-link" aria-label="Facebook">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                    </svg>
+                </a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="bb-social-link" aria-label="TikTok">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="bb-social-link" aria-label="Instagram">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
